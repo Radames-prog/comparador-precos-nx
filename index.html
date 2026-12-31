@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador de Preços NX — onde está mais barato em Nova Xavantina</title>
+<meta name="description" content="Comparo os encartes dos mercados de Nova Xavantina e mostro onde cada produto está mais barato, com a validade de cada oferta.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff8ec;color:#1f2937;line-height:1.45;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 96px}
+header{text-align:center;padding:18px 6px 8px}
+header .cart{font-size:44px;line-height:1}
+h1{font-size:28px;line-height:1.15;margin:8px 0 6px;color:#14532d}
+.sub{font-size:17px;color:#374151}
+.atualizado{font-size:14px;color:#6b7280;margin-top:6px}
+.grupo{display:flex;align-items:center;justify-content:center;gap:10px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;font-size:18px;min-height:56px;border-radius:14px;padding:14px;margin:16px 0;text-align:center}
+.grupo small{display:block;font-weight:400;font-size:14px}
+.busca{width:100%;min-height:56px;font-size:18px;padding:14px 16px;border:2px solid #14532d;border-radius:14px;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #14532d;background:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.chip.ativo{background:#14532d;color:#fff}
+h2{font-size:23px;color:#14532d;margin:26px 0 4px}
+.explica{font-size:15px;color:#4b5563;margin-bottom:12px}
+.mercado{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:14px 0}
+.mercado h3{font-size:21px;color:#14532d}
+.validade{font-size:15px;font-weight:600;color:#92400e;margin:2px 0}
+.fonte{font-size:13px;color:#6b7280;margin-bottom:10px}
+.aviso{font-size:16px;color:#4b5563;padding:8px 0}
+.oferta{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #f3f4f6}
+.oferta .info{flex:1;min-width:0}
+.produto{font-size:17px;font-weight:600}
+.nota{font-size:13px;color:#6b7280}
+.preco{background:#facc15;border-radius:10px;padding:8px 10px;text-align:center;min-width:96px}
+.preco b{font-size:22px;display:block;line-height:1.1}
+.preco span{font-size:13px}
+.enviar{min-height:48px;min-width:48px;border:none;border-radius:12px;background:#dcfce7;font-size:22px;cursor:pointer;padding:10px}
+.comp{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:12px 0}
+.comp h3{font-size:19px;margin-bottom:10px}
+.lado{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#f9fafb;margin:8px 0;min-height:56px}
+.lado.vence{background:#dcfce7;border:2px solid #16a34a}
+.selo{display:inline-block;background:#16a34a;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;margin-top:4px}
+.economia{font-size:15px;font-weight:700;color:#14532d;margin-top:8px}
+.parecido{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
+.ranking{background:#14532d;color:#fff;border-radius:16px;padding:18px;margin:14px 0}
+.ranking h3{font-size:21px;margin-bottom:8px}
+.barra{margin:10px 0}
+.barra .rotulo{display:flex;justify-content:space-between;font-size:16px;font-weight:600}
+.trilho{background:rgba(255,255,255,.25);border-radius:999px;height:22px;margin-top:4px}
+.preenchimento{background:#facc15;height:22px;border-radius:999px}
+.legal{font-size:14px;color:#4b5563;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-top:26px}
+.legal p{margin:6px 0}
+footer{text-align:center;font-size:14px;color:#6b7280;margin-top:18px}
+.barra-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;z-index:10}
+.barra-inferior a{flex:1;text-align:center;padding:10px 4px;min-height:56px;color:#14532d;text-decoration:none;font-weight:700;font-size:15px}
+.vazio{text-align:center;font-size:17px;padding:24px 10px;color:#4b5563}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;display:none;z-index:20;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="cart" aria-hidden="true">🛒</div>
+<h1>Onde está mais barato hoje?</h1>
+<p class="sub">Comparador de Preços NX — os encartes dos mercados de Nova Xavantina, lado a lado.</p>
+<p class="atualizado" id="atualizado"></p>
+</header>
+
+<a class="grupo" id="btn-grupo" href="#" target="_blank" rel="noopener"><span>Entrar no grupo do WhatsApp<small>Resumo novo toda terça e sexta</small></span></a>
+
+<input class="busca" id="busca" type="search" placeholder="Buscar: arroz, frango, sabão..." aria-label="Buscar produto">
+<div class="chips" id="chips" role="tablist"></div>
+
+<section id="ofertas">
+<h2>Ofertas de hoje</h2>
+<p class="explica">Todas as ofertas valendo hoje, por mercado — mesmo quando não há comparação com outro mercado.</p>
+<div id="lista-mercados"></div>
+<p class="vazio" id="vazio" hidden>Nenhuma oferta encontrada com essa busca. Tente outra palavra.</p>
+</section>
+
+<section id="comparacao">
+<h2>Comparação lado a lado</h2>
+<p class="explica">Só comparo produto igual, com a mesma unidade, em encartes valendo hoje.</p>
+<div id="lista-comparacoes"></div>
+<div id="lista-parecidos"></div>
+</section>
+
+<section id="ranking"></section>
+
+<div class="legal">
+<p><strong>Como funciona:</strong> os preços vêm dos encartes publicados pelos próprios mercados, com a validade indicada em cada oferta.</p>
+<p>Preço pode mudar e o estoque pode acabar. Confira o preço e a validade na loja — em caso de diferença, vale o preço da loja.</p>
+<p>Compilação independente e informativa, sem patrocínio de nenhum mercado.</p>
+<p>Achou um preço diferente? Avise pelo Instagram <strong id="insta"></strong> que eu corrijo.</p>
+</div>
+
+<footer>Comparador de Preços NX · Nova Xavantina - MT</footer>
+</div>
+
+<nav class="barra-inferior">
+<a href="#busca">Buscar</a>
+<a href="#ofertas">Ofertas</a>
+<a href="#comparacao">Comparar</a>
+<a href="#" id="grupo-inferior" target="_blank" rel="noopener">Grupo</a>
+<a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Topo</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const DADOS_RESERVA = {"atualizado_em": "31/12/2026", "cidade": "Nova Xavantina - MT", "grupo_whatsapp": "https://chat.whatsapp.com/FTEfXNrEnInHZhZdEMBgHQ", "instagram": "@comparadorprecosnx", "mercados": [{"id": "super-chaves", "nome": "Super Chaves", "validade": "Vale de 31/12/2026 a 01/01/2027, enquanto durar o estoque", "fonte": "Encarte publicado pelo mercado", "ofertas": [{"produto": "Alho Granel Nº 8", "preco": 19.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Abobrinha Verde", "preco": 2.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Batatinha", "preco": 5.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Cebola", "preco": 5.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Brócolis", "preco": 7.99, "unidade": "un", "categoria": "Frutas e verduras"}, {"produto": "Couve-flor", "preco": 8.99, "unidade": "un", "categoria": "Frutas e verduras"}, {"produto": "Kabutiá", "preco": 3.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Repolho", "preco": 6.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Tomate Longa Vida", "preco": 9.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Tomate Saladete", "preco": 9.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Abacate", "preco": 4.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Maçã Nacional Grande", "preco": 8.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Abacaxi Grande", "preco": 7.99, "unidade": "un", "categoria": "Frutas e verduras"}, {"produto": "Banana Maçã", "preco": 8.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Banana Nanica", "preco": 3.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Laranja", "preco": 1.79, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Uva Vitória", "preco": 11.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Melão", "preco": 5.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Pera", "preco": 12.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Tomate Cereja (bandeja)", "preco": 5.99, "unidade": "un", "categoria": "Frutas e verduras"}, {"produto": "Milho (bandeja)", "preco": 5.99, "unidade": "un", "categoria": "Frutas e verduras"}, {"produto": "Batata Doce", "preco": 2.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Bandeja de Pimentas", "preco": 2.99, "unidade": "cada", "categoria": "Frutas e verduras"}, {"produto": "Ovos Branco 20 unidades", "preco": 9.99, "unidade": "un", "categoria": "Comida"}, {"produto": "Ovos Branco 30 unidades", "preco": 11.9, "unidade": "un", "categoria": "Comida"}, {"produto": "Alcatra", "preco": 47.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Contra Filé", "preco": 47.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Acém", "preco": 37.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Ponta de Peito", "preco": 36.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Costela de Primeira", "preco": 22.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Linguiça Mista", "preco": 19.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Frango Inteiro Super Frango", "preco": 9.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Coxa Sobrecoxa", "preco": 11.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Filé de Peito", "preco": 19.9, "unidade": "", "categoria": "Carnes e frios", "nota": "Unidade confusa no encarte — confira na loja"}, {"produto": "Coxinha da Asa", "preco": 13.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Salsicha Granel", "preco": 9.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Cerveja Antárctica Multipack 269ml", "preco": 41.99, "unidade": "un", "categoria": "Bebidas", "nota": "Quantidade de latas do pack não informada no encarte"}, {"produto": "Cerveja Skol 269ml (pack)", "preco": 39.9, "unidade": "un", "categoria": "Bebidas", "nota": "Quantidade de latas do pack não informada no encarte"}, {"produto": "Stella Gold 330ml", "preco": 6.49, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Whisky Red Label 1 Litro", "preco": 79.9, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Campari 998ml", "preco": 59.9, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Whisky White Horse 1 Litro", "preco": 64.9, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Whisky Jack Daniels Maçã Verde 1 Litro", "preco": 139.9, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Whisky Old Parr 1 Litro", "preco": 134.9, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Whisky Black Stone 1 Litro", "preco": 19.99, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Whisky Buchanan's 1 Litro", "preco": 179.9, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Champanhe Líder 660ml", "preco": 9.99, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Pinga 51", "preco": 11.99, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Paratudo", "preco": 12.59, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Velho Barreiro", "preco": 13.99, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Vinho Pérgola Suave 1 Litro", "preco": 19.9, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Vinho Mioranza 750ml", "preco": 12.99, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Ice 51 Sabores", "preco": 4.99, "unidade": "un", "categoria": "Bebidas"}, {"produto": "Chopp de vinho 600ml", "preco": 8.49, "unidade": "un", "categoria": "Bebidas"}]}, {"id": "super-a-vistao", "nome": "Super A Vistão", "validade": "Validade como impressa no encarte: 31/12 e 01/12 — confira na loja", "fonte": "Encarte publicado pelo mercado", "ofertas": [{"produto": "Tomate 2ª", "preco": 4.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Milho Verde (cartela)", "preco": 5.59, "unidade": "un", "categoria": "Frutas e verduras"}, {"produto": "Ovos 30 unidades", "preco": 10.9, "unidade": "un", "categoria": "Comida"}, {"produto": "Batata", "preco": 6.2, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Cebola", "preco": 6.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Rabanete", "preco": 4.99, "unidade": "bandeja", "categoria": "Frutas e verduras"}, {"produto": "Repolho", "preco": 3.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Morango", "preco": 12.9, "unidade": "bandeja", "categoria": "Frutas e verduras"}, {"produto": "Laranja", "preco": 1.99, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Melão", "preco": 4.5, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Banana Nanica", "preco": 3.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Uva Roxa", "preco": 10.9, "unidade": "", "categoria": "Frutas e verduras", "nota": "Unidade não informada no encarte"}, {"produto": "Uva Verde", "preco": 12.9, "unidade": "", "categoria": "Frutas e verduras", "nota": "Unidade não informada no encarte"}, {"produto": "Maçã Solta", "preco": 5.9, "unidade": "kg", "categoria": "Frutas e verduras"}, {"produto": "Couve-flor / Brócolis", "preco": 7.9, "unidade": "peça", "categoria": "Frutas e verduras"}, {"produto": "Hortaliças (cheiro-verde, alface, couve)", "preco": 8.0, "unidade": "un", "categoria": "Frutas e verduras"}, {"produto": "Coxa e Sobrecoxa", "preco": 11.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Costela de Primeira", "preco": 22.0, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Cupim", "preco": 49.9, "unidade": "kg", "categoria": "Carnes e frios"}, {"produto": "Contra Filé", "preco": 48.9, "unidade": "kg", "categoria": "Carnes e frios"}]}, {"id": "nilo", "nome": "Supermercado Nilo", "validade": "Vale de 30/12/2026 a 03/01/2027", "fonte": "Encarte publicado pelo mercado · ofertas para clientes do clube do mercado", "ofertas": [{"produto": "Sorvete Gebon Napolitano", "preco": 20.99, "unidade": "un", "categoria": "Comida"}, {"produto": "Azeitona verde fatiada La Violetera", "preco": 5.99, "unidade": "un", "categoria": "Comida"}, {"produto": "Azeite Gallo", "preco": 21.99, "unidade": "un", "categoria": "Comida"}, {"produto": "Grão-de-bico Sinhá", "preco": 4.99, "unidade": "un", "categoria": "Comida"}, {"produto": "Pêssego em calda Olé", "preco": 9.99, "unidade": "un", "categoria": "Comida"}, {"produto": "Chocolates Garoto sortidos", "preco": 11.99, "unidade": "un", "categoria": "Doces"}, {"produto": "Nutella 140g", "preco": 9.99, "unidade": "un", "categoria": "Doces"}, {"produto": "Linguiça toscana apimentada Perdigão", "preco": 17.99, "unidade": "un", "categoria": "Carnes e frios", "nota": "Peso não confirmado no encarte"}, {"produto": "Empanado cheddar e bacon Seara", "preco": 4.39, "unidade": "un", "categoria": "Carnes e frios"}, {"produto": "Açaí Polpa Norte", "preco": 34.99, "unidade": "un", "categoria": "Comida"}]}, {"id": "mix-araguaia", "nome": "Mix Araguaia", "validade": "", "fonte": "", "ofertas": [], "aviso": "Este mercado não divulgou ofertas valendo hoje."}, {"id": "super-mineirao", "nome": "Super Mineirão", "validade": "", "fonte": "", "ofertas": [], "aviso": "Este mercado não divulgou ofertas valendo hoje."}, {"id": "super-center", "nome": "Super Center", "validade": "", "fonte": "", "ofertas": [], "aviso": "Este mercado não divulgou ofertas valendo hoje."}, {"id": "barateiro", "nome": "Supermercado Barateiro", "validade": "", "fonte": "", "ofertas": [], "aviso": "Este mercado não divulgou ofertas valendo hoje."}], "comparacoes": [{"produto": "Ovos 30 unidades", "unidade": "un", "precos": [{"mercado": "Super A Vistão", "preco": 10.9}, {"mercado": "Super Chaves", "preco": 11.9}]}, {"produto": "Repolho", "unidade": "kg", "precos": [{"mercado": "Super A Vistão", "preco": 3.9}, {"mercado": "Super Chaves", "preco": 6.99}]}, {"produto": "Melão", "unidade": "kg", "precos": [{"mercado": "Super A Vistão", "preco": 4.5}, {"mercado": "Super Chaves", "preco": 5.99}]}, {"produto": "Banana Nanica", "unidade": "kg", "precos": [{"mercado": "Super A Vistão", "preco": 3.9}, {"mercado": "Super Chaves", "preco": 3.99}]}, {"produto": "Costela de Primeira", "unidade": "kg", "precos": [{"mercado": "Super A Vistão", "preco": 22.0}, {"mercado": "Super Chaves", "preco": 22.9}]}, {"produto": "Batata", "unidade": "kg", "precos": [{"mercado": "Super Chaves", "preco": 5.99}, {"mercado": "Super A Vistão", "preco": 6.2}]}, {"produto": "Cebola", "unidade": "kg", "precos": [{"mercado": "Super Chaves", "preco": 5.99}, {"mercado": "Super A Vistão", "preco": 6.9}]}, {"produto": "Laranja", "unidade": "kg", "precos": [{"mercado": "Super Chaves", "preco": 1.79}, {"mercado": "Super A Vistão", "preco": 1.99}]}, {"produto": "Contra Filé", "unidade": "kg", "precos": [{"mercado": "Super Chaves", "preco": 47.9}, {"mercado": "Super A Vistão", "preco": 48.9}]}, {"produto": "Coxa e Sobrecoxa", "unidade": "kg", "precos": [{"mercado": "Super A Vistão", "preco": 11.9}, {"mercado": "Super Chaves", "preco": 11.9}]}], "parecidos": [{"texto": "Tomate: Super A Vistão tem tomate 2ª a R$ 4,90/kg; Super Chaves tem longa vida e saladete a R$ 9,90/kg. Tipos diferentes, sem comparação justa."}, {"texto": "Linguiça: Super Chaves tem linguiça mista a R$ 19,90/kg; Nilo tem linguiça toscana a R$ 17,99 sem peso confirmado. Sem comparação justa."}, {"texto": "As ofertas do Nilo são de mercearia e frios e não se cruzam com o hortifruti e o açougue dos outros dois mercados nesta edição."}], "ranking": {"titulo": "Mercado mais barato desta edição", "base": "10 produtos iguais, com a mesma unidade, nos encartes vigentes do Super A Vistão e do Super Chaves.", "resultado": [{"mercado": "Super A Vistão", "venceu": 5}, {"mercado": "Super Chaves", "venceu": 4}], "empates": 1}};
+let DADOS = DADOS_RESERVA;
+let categoriaAtiva = "Tudo";
+const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const semAcento = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3200);}
+async function compartilhar(texto){
+  if(navigator.share){try{await navigator.share({text:texto});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  try{await navigator.clipboard.writeText(texto);toast("Texto copiado! Cole no WhatsApp para enviar.");}
+  catch(e){prompt("Copie o texto da oferta:",texto);}
+}
+function categorias(){
+  const set=new Set(["Tudo"]);
+  DADOS.mercados.forEach(m=>m.ofertas.forEach(o=>set.add(o.categoria)));
+  return [...set];
+}
+function renderChips(){
+  const el=document.getElementById("chips");el.innerHTML="";
+  categorias().forEach(c=>{
+    const b=document.createElement("button");b.className="chip"+(c===categoriaAtiva?" ativo":"");b.textContent=c;
+    b.onclick=()=>{categoriaAtiva=c;renderChips();renderOfertas();};
+    el.appendChild(b);
+  });
+}
+function renderOfertas(){
+  const termo=semAcento(document.getElementById("busca").value.trim());
+  const lista=document.getElementById("lista-mercados");lista.innerHTML="";
+  let achou=0;
+  DADOS.mercados.forEach(m=>{
+    const ofertas=m.ofertas.filter(o=>
+      (categoriaAtiva==="Tudo"||o.categoria===categoriaAtiva) &&
+      (!termo||semAcento(o.produto).includes(termo)||semAcento(m.nome).includes(termo))
+    );
+    if(termo||categoriaAtiva!=="Tudo"){ if(!ofertas.length) return; }
+    const div=document.createElement("div");div.className="mercado";
+    let html="<h3>"+m.nome+"</h3>";
+    if(m.validade) html+='<p class="validade">'+m.validade+"</p>";
+    if(m.fonte) html+='<p class="fonte">'+m.fonte+"</p>";
+    if(!m.ofertas.length) html+='<p class="aviso">'+(m.aviso||"Sem ofertas valendo hoje.")+"</p>";
+    div.innerHTML=html;
+    ofertas.forEach(o=>{
+      achou++;
+      const row=document.createElement("div");row.className="oferta";
+      row.innerHTML='<div class="info"><div class="produto"></div>'+(o.nota?'<div class="nota"></div>':"")+'</div>'+
+        '<div class="preco"><b>'+fmt(o.preco)+"</b>"+(o.unidade?"<span>por "+o.unidade+"</span>":"")+"</div>"+
+        '<button class="enviar" aria-label="Enviar oferta no WhatsApp" title="Enviar no WhatsApp">💬</button>';
+      row.querySelector(".produto").textContent=o.produto;
+      if(o.nota) row.querySelector(".nota").textContent=o.nota;
+      row.querySelector(".enviar").onclick=()=>compartilhar(
+        "🛒 "+o.produto+" — "+fmt(o.preco)+(o.unidade?" por "+o.unidade:"")+" no "+m.nome+". "+m.validade+". Veja mais no Comparador de Preços NX.");
+      div.appendChild(row);
+    });
+    lista.appendChild(div);
+  });
+  document.getElementById("vazio").hidden = achou>0;
+}
+function renderComparacoes(){
+  const el=document.getElementById("lista-comparacoes");el.innerHTML="";
+  DADOS.comparacoes.forEach(c=>{
+    const menor=Math.min(...c.precos.map(p=>p.preco));
+    const maior=Math.max(...c.precos.map(p=>p.preco));
+    const div=document.createElement("div");div.className="comp";
+    let html="<h3>"+c.produto+(c.unidade?" <small>(por "+c.unidade+")</small>":"")+"</h3>";
+    c.precos.forEach(p=>{
+      const vence=p.preco===menor&&menor<maior;
+      html+='<div class="lado'+(vence?" vence":"")+'"><div><strong>'+p.mercado+"</strong>"+
+        (vence?'<br><span class="selo">Mais barato aqui</span>':"")+
+        '</div><div class="preco"><b>'+fmt(p.preco)+"</b></div></div>";
+    });
+    if(menor<maior){
+      const dif=maior-menor, pct=(dif/maior*100).toFixed(0);
+      html+='<p class="economia">Economia de '+fmt(dif)+" ("+pct+"%) no mais barato.</p>";
+    }else{
+      html+='<p class="economia">Empate: mesmo preço nos dois mercados.</p>';
+    }
+    div.innerHTML=html;el.appendChild(div);
+  });
+  const par=document.getElementById("lista-parecidos");par.innerHTML="";
+  (DADOS.parecidos||[]).forEach(p=>{
+    const d=document.createElement("div");d.className="parecido";
+    d.innerHTML="<strong>Parecidos, sem comparação justa:</strong> ";
+    d.appendChild(document.createTextNode(p.texto));
+    par.appendChild(d);
+  });
+}
+function renderRanking(){
+  const r=DADOS.ranking; if(!r) return;
+  const max=Math.max(...r.resultado.map(x=>x.venceu),1);
+  let html='<div class="ranking"><h3>'+r.titulo+"</h3><p>"+r.base+"</p>";
+  r.resultado.forEach(x=>{
+    html+='<div class="barra"><div class="rotulo"><span>'+x.mercado+"</span><span>venceu "+x.venceu+"</span></div>"+
+      '<div class="trilho"><div class="preenchimento" style="width:'+(x.venceu/max*100)+'%"></div></div></div>';
+  });
+  if(r.empates) html+="<p>Empates: "+r.empates+".</p>";
+  html+="</div>";
+  document.getElementById("ranking").innerHTML=html;
+}
+function render(){
+  document.getElementById("atualizado").textContent="Atualizado em "+DADOS.atualizado_em+" · "+DADOS.cidade;
+  document.getElementById("btn-grupo").href=DADOS.grupo_whatsapp;
+  document.getElementById("grupo-inferior").href=DADOS.grupo_whatsapp;
+  document.getElementById("insta").textContent=DADOS.instagram;
+  renderChips();renderOfertas();renderComparacoes();renderRanking();
+}
+document.getElementById("busca").addEventListener("input",renderOfertas);
+render();
+fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(d=>{DADOS=d;render();}).catch(()=>{/* usa a reserva embutida */});
+</script>
+</body>
+</html>

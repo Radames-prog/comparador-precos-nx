@@ -1,0 +1,120 @@
+# Comparador de Preços NX — site para a Vercel
+
+Página única, leve e feita para celular, que mostra as ofertas vigentes dos
+mercados de Nova Xavantina-MT, a comparação lado a lado e o ranking da edição.
+
+## Arquivos
+
+- `index.html` — a página (visual, busca, categorias, comparação). Não precisa
+  mexer nele para atualizar preços.
+- `dados.json` — **todos os dados**: mercados, ofertas, comparações e ranking.
+  Atualizar preço = trocar só este arquivo.
+- `README.md` — este guia.
+
+A página carrega `dados.json` ao abrir. Se o arquivo não carregar (por
+exemplo, abrindo o `index.html` direto no computador), ela usa uma cópia dos
+dados embutida no próprio `index.html`, então nunca abre vazia.
+
+## Como subir na Vercel
+
+### Opção 1 — pelo GitHub (recomendada, atualiza sozinha)
+
+1. Crie um repositório no GitHub (ex.: `comparador-precos-nx`) e suba os
+   arquivos desta pasta (`index.html`, `dados.json`, `README.md`).
+2. Na Vercel: **Add New → Project → Import** o repositório.
+3. Não precisa configurar nada: sem framework, sem comando de build.
+   Clique em **Deploy**.
+4. A Vercel gera o link público (ex.: `comparador-precos-nx.vercel.app`).
+   Esse é o link para a bio do Instagram e para o grupo do WhatsApp.
+5. A cada atualização do `dados.json` no GitHub, a Vercel republica o site
+   sozinha em segundos.
+
+### Opção 2 — arrastar a pasta (rápido, atualização manual)
+
+1. Na Vercel: **Add New → Project** e arraste a pasta `comparador-vercel`
+   (ou o `.zip`) para a área de upload.
+2. Clique em **Deploy**. O link público é gerado na hora.
+3. Para atualizar preços depois, é preciso subir a pasta de novo — por isso a
+   Opção 1 é melhor para a rotina de terça e sexta.
+
+## Como atualizar os preços
+
+1. Edite `dados.json` (ou substitua pelo arquivo novo da edição).
+2. Suba a alteração no GitHub (commit). A Vercel republica sozinha.
+3. Confira o link público no celular.
+
+Nada publica sem revisão do Radames: a coleta prepara o `dados.json` novo,
+ele aprova, e só então o arquivo sobe.
+
+## Estrutura do dados.json
+
+```json
+{
+  "atualizado_em": "31/12/2026",
+  "cidade": "Nova Xavantina - MT",
+  "grupo_whatsapp": "https://chat.whatsapp.com/...",
+  "instagram": "@comparadorprecosnx",
+  "mercados": [
+    {
+      "id": "super-chaves",
+      "nome": "Super Chaves",
+      "validade": "Vale de 31/12/2026 a 01/01/2027, enquanto durar o estoque",
+      "fonte": "Encarte publicado pelo mercado",
+      "ofertas": [
+        { "produto": "Repolho", "preco": 6.99, "unidade": "kg",
+          "categoria": "Frutas e verduras" }
+      ]
+    },
+    {
+      "id": "mix-araguaia",
+      "nome": "Mix Araguaia",
+      "validade": "", "fonte": "", "ofertas": [],
+      "aviso": "Este mercado não divulgou ofertas valendo hoje."
+    }
+  ],
+  "comparacoes": [
+    { "produto": "Repolho", "unidade": "kg",
+      "precos": [
+        { "mercado": "Super A Vistão", "preco": 3.90 },
+        { "mercado": "Super Chaves", "preco": 6.99 }
+      ] }
+  ],
+  "parecidos": [
+    { "texto": "Produtos parecidos sem unidade equivalente, sem vencedor." }
+  ],
+  "ranking": {
+    "titulo": "Mercado mais barato desta edição",
+    "base": "10 produtos iguais, com a mesma unidade, nos encartes vigentes.",
+    "resultado": [
+      { "mercado": "Super A Vistão", "venceu": 5 },
+      { "mercado": "Super Chaves", "venceu": 4 }
+    ],
+    "empates": 1
+  }
+}
+```
+
+Regras dos dados:
+
+- `preco` é número com ponto decimal (`6.99`), sem `R$`.
+- `unidade`: `kg`, `un`, `bandeja`, `peça` etc. Se o encarte não informa,
+  deixe `""` e explique em `nota` (campo opcional da oferta).
+- `categoria` vira o botão de filtro na página. Use nomes simples:
+  `Comida`, `Carnes e frios`, `Frutas e verduras`, `Bebidas`, `Doces`,
+  `Limpeza`, `Higiene`.
+- Comparação só entra em `comparacoes` quando é o mesmo produto, com a mesma
+  unidade, em encartes valendo no mesmo dia. Parecido sem unidade equivalente
+  vai para `parecidos`, sem declarar vencedor.
+- Mercado sem encarte vigente fica com `ofertas: []` e o `aviso` honesto.
+
+## Testar no computador
+
+Na pasta do projeto:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra `http://localhost:8000` no navegador. Para ver como fica no celular,
+aperte F12 e ative a visualização de aparelho móvel, ou abra o link da
+Vercel direto no celular depois do deploy.
