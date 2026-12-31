@@ -66,6 +66,7 @@ ele aprova, e só então o arquivo sobe.
       "nome": "Super Chaves",
       "validade": "Vale de 31/12/2026 a 01/01/2027, enquanto durar o estoque",
       "fonte": "Encarte publicado pelo mercado",
+      "fonte_url": "https://www.instagram.com/superchavesnx",
       "ofertas": [
         { "produto": "Repolho", "marca": "", "preco": 6.99, "unidade": "kg",
           "categoria": "Frutas e verduras" },
@@ -124,6 +125,10 @@ Regras dos dados:
   "Menor preço (marcas diferentes)". Parecido sem unidade equivalente
   vai para `parecidos`, sem declarar vencedor.
 - Mercado sem encarte vigente fica com `ofertas: []` e o `aviso` honesto.
+- `fonte_url`: link para a fonte do encarte (Instagram/Facebook do mercado),
+  exibido como "ver encarte ↗" discreto ao lado do nome do mercado.
+  **Só preencher com URL verificada**; sem perfil confirmado, deixe `""`
+  e nenhum link aparece — nunca inventar URL.
 
 ## Testar no computador
 
