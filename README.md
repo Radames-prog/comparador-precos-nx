@@ -59,7 +59,7 @@ ele aprova, e só então o arquivo sobe.
   "atualizado_em": "31/12/2026",
   "cidade": "Nova Xavantina - MT",
   "grupo_whatsapp": "https://chat.whatsapp.com/...",
-  "instagram": "@comparadorprecosnx",
+  "instagram": "@comparadorpreconx",
   "mercados": [
     {
       "id": "super-chaves",
