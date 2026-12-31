@@ -15,6 +15,12 @@ A página carrega `dados.json` ao abrir. Se o arquivo não carregar (por
 exemplo, abrindo o `index.html` direto no computador), ela usa uma cópia dos
 dados embutida no próprio `index.html`, então nunca abre vazia.
 
+Em "Ofertas de hoje", os mercados começam fechados (acordeão): tocar em
+"Ver ofertas" expande só aquele mercado. Ao buscar um produto/marca ou tocar
+numa categoria, os resultados de todos os mercados aparecem juntos, com o
+mercado e a validade em cada oferta; "Limpar busca" volta aos mercados
+fechados. Mercados com ofertas aparecem antes dos sem oferta vigente.
+
 ## Como subir na Vercel
 
 ### Opção 1 — pelo GitHub (recomendada, atualiza sozinha)
