@@ -106,8 +106,11 @@ Regras dos dados:
   `Limpeza`, `Higiene`.
 - `marca`: marca do produto **só quando o encarte especifica** (ex.: Gallo,
   Perdigão, Skol). Hortifruti/açougue a granel sem marca no encarte fica `""`
-  — nunca inventar marca. A marca aparece em destaque no cartão, entra na
-  busca e na mensagem de compartilhamento.
+  — nunca inventar marca. A marca entra na busca e aparece no cartão
+  **só quando o nome do produto ainda não a contém** (ex.: "Azeite" +
+  selo "Marca: Gallo"; já "Azeite Gallo" não repete o selo, nem na
+  mensagem de compartilhamento). Mantenha o campo preenchido mesmo assim:
+  é ele que faz a busca por marca e o aviso de marcas diferentes.
 - Comparação só entra em `comparacoes` quando é o mesmo produto, com a mesma
   unidade, em encartes valendo no mesmo dia. Preencha `marca` em cada preço
   quando o encarte especificar; se os dois lados tiverem marcas diferentes,

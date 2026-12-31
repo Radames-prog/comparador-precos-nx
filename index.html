@@ -117,6 +117,10 @@ let DADOS = DADOS_RESERVA;
 let categoriaAtiva = "Tudo";
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const semAcento = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+// Marca já está no nome do produto? (sem acento/caixa/pontuação: "Jack Daniels" = "Jack Daniel's")
+const normaliza = s => semAcento(s).replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const marcaJaNoNome = (produto,marca) => !!marca && (" "+normaliza(produto)+" ").includes(" "+normaliza(marca)+" ");
+const mostrarMarca = (produto,marca) => !!marca && !marcaJaNoNome(produto,marca);
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3200);}
 async function compartilhar(texto){
   if(navigator.share){try{await navigator.share({text:texto});return;}catch(e){if(e&&e.name==="AbortError")return;}}
@@ -155,14 +159,14 @@ function renderOfertas(){
     ofertas.forEach(o=>{
       achou++;
       const row=document.createElement("div");row.className="oferta";
-      row.innerHTML='<div class="info"><div class="produto"></div>'+(o.marca?'<span class="marca"></span>':"")+(o.nota?'<div class="nota"></div>':"")+'</div>'+
+      row.innerHTML='<div class="info"><div class="produto"></div>'+(mostrarMarca(o.produto,o.marca)?'<span class="marca"></span>':"")+(o.nota?'<div class="nota"></div>':"")+'</div>'+
         '<div class="preco"><b>'+fmt(o.preco)+"</b>"+(o.unidade?"<span>por "+o.unidade+"</span>":"")+"</div>"+
         '<button class="enviar" aria-label="Enviar oferta no WhatsApp" title="Enviar no WhatsApp">💬</button>';
       row.querySelector(".produto").textContent=o.produto;
-      if(o.marca) row.querySelector(".marca").textContent="Marca: "+o.marca;
+      if(mostrarMarca(o.produto,o.marca)) row.querySelector(".marca").textContent="Marca: "+o.marca;
       if(o.nota) row.querySelector(".nota").textContent=o.nota;
       row.querySelector(".enviar").onclick=()=>compartilhar(
-        "🛒 "+o.produto+(o.marca?" (marca "+o.marca+")":"")+" — "+fmt(o.preco)+(o.unidade?" por "+o.unidade:"")+" no "+m.nome+". "+m.validade+". Veja mais no Comparador de Preços NX.");
+        "🛒 "+o.produto+(mostrarMarca(o.produto,o.marca)?" (marca "+o.marca+")":"")+" — "+fmt(o.preco)+(o.unidade?" por "+o.unidade:"")+" no "+m.nome+". "+m.validade+". Veja mais no Comparador de Preços NX.");
       div.appendChild(row);
     });
     lista.appendChild(div);
@@ -182,7 +186,7 @@ function renderComparacoes(){
     c.precos.forEach(p=>{
       const vence=p.preco===menor&&menor<maior;
       html+='<div class="lado'+(vence?" vence":"")+'"><div><strong>'+p.mercado+"</strong>"+
-        (p.marca?'<span class="marca-comp">Marca: '+p.marca+"</span>":"")+
+        (mostrarMarca(c.produto,p.marca)?'<span class="marca-comp">Marca: '+p.marca+"</span>":"")+
         (vence?'<br><span class="selo">'+(marcasDiferentes?"Menor preço (marcas diferentes)":"Mais barato aqui")+"</span>":"")+
         '</div><div class="preco"><b>'+fmt(p.preco)+"</b></div></div>";
     });
