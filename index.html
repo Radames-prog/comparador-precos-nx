@@ -99,6 +99,11 @@ footer a{color:#14532d;font-weight:700}
 .instalar-ajuda{max-width:520px;margin:10px auto 0;background:#fff;border:2px solid #14532d;border-radius:14px;padding:14px 16px;font-size:16px;text-align:left;color:#1f2937}
 .instalar-ajuda ol{margin:8px 0 0 20px}
 .instalar-ajuda li{margin:6px 0}
+/* Computador (mouse): sem botão de celular e categorias todas visíveis, sem arrastar */
+@media (pointer:fine){
+.chips{flex-wrap:wrap;overflow-x:visible}
+.instalar,.instalar-ajuda{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -424,6 +429,11 @@ fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.statu
   if(!btn)return;
   var jaInstalado=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
   if(jaInstalado)return; // já é aplicativo: botão continua escondido
+  // Só no celular/tablet: no computador o botão nunca aparece
+  var ehMovel=window.matchMedia("(pointer: coarse)").matches
+    ||/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent)
+    ||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1); // iPad
+  if(!ehMovel){btn.hidden=true;ajuda.hidden=true;return;}
   var convite=null;
   window.addEventListener("beforeinstallprompt",function(e){
     e.preventDefault();convite=e;btn.hidden=false;
@@ -431,7 +441,7 @@ fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.statu
   window.addEventListener("appinstalled",function(){btn.hidden=true;ajuda.hidden=true;});
   var ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   if(ehIOS)btn.hidden=false;
-  // Android/desktop sem convite ainda: mostra o botão e orienta pelo menu
+  // Celular sem convite ainda: mostra o botão e orienta pelo menu
   setTimeout(function(){if(!convite&&!jaInstalado)btn.hidden=false;},2500);
   btn.addEventListener("click",function(){
     if(convite){
