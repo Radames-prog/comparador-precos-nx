@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparador de Preços NX — onde está mais barato em Nova Xavantina</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#071a2d">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,11 +16,21 @@
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff8ec;color:#1f2937;line-height:1.45;overflow-x:hidden}
 .wrap{max-width:720px;margin:0 auto;padding:16px 14px 96px}
-header{text-align:center;padding:18px 6px 8px}
-header .cart{font-size:44px;line-height:1}
-h1{font-size:28px;line-height:1.15;margin:8px 0 6px;color:#14532d}
-.sub{font-size:17px;color:#374151}
-.atualizado{font-size:14px;color:#6b7280;margin-top:6px}
+/* Cabeçalho na mesma identidade da foto de perfil do WhatsApp/Instagram:
+   azul-marinho escuro, amarelo vivo, título branco em caixa alta e NX amarelo */
+header{background:#071a2d;border-bottom:5px solid #ffb800;border-radius:0 0 20px 20px;margin:-16px -14px 0;padding:20px 16px 18px;text-align:center}
+.marca-topo{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+.logo-topo{width:84px;height:84px;border-radius:50%;flex:0 0 auto}
+h1{font-size:27px;line-height:1.12;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+h1 .nx{color:#ffb800}
+.sub{font-size:16px;color:#c7d3e0;margin-top:12px}
+.sub strong{color:#ffb800}
+.atualizado{font-size:14px;color:#9fb3c8;margin-top:6px}
+@media (max-width:420px){
+.marca-topo{gap:10px}
+.logo-topo{width:68px;height:68px}
+h1{font-size:22px}
+}
 .grupo{display:flex;align-items:center;justify-content:center;gap:10px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;font-size:18px;min-height:56px;border-radius:14px;padding:14px;margin:16px 0;text-align:center}
 .grupo small{display:block;font-weight:400;font-size:14px}
 .busca{width:100%;min-height:56px;font-size:18px;padding:14px 16px;border:2px solid #14532d;border-radius:14px;background:#fff}
@@ -109,9 +119,11 @@ footer a{color:#14532d;font-weight:700}
 <body>
 <div class="wrap">
 <header>
-<div class="cart" aria-hidden="true">🛒</div>
-<h1>Onde está mais barato hoje?</h1>
-<p class="sub">Comparador de Preços NX — os encartes dos mercados de Nova Xavantina, lado a lado.</p>
+<div class="marca-topo">
+<img class="logo-topo" src="logo.png" alt="Comparador de Preços NX" width="84" height="84">
+<h1>Comparador<br>de Preços <span class="nx">NX</span></h1>
+</div>
+<p class="sub">Supermercados de <strong>Nova Xavantina</strong> — onde está mais barato hoje?</p>
 <p class="atualizado" id="atualizado"></p>
 <button type="button" class="instalar" id="btn-instalar" hidden>📱 Salvar no celular</button>
 <div class="instalar-ajuda" id="ajuda-instalar" hidden>

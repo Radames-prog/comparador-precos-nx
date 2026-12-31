@@ -7,6 +7,9 @@ mercados de Nova Xavantina-MT, a comparação lado a lado e o ranking da ediçã
 
 - `index.html` — a página (visual, busca, categorias, comparação). Não precisa
   mexer nele para atualizar preços.
+- `logo.png` — a foto de perfil do grupo/Instagram, usada como logo redondo no
+  cabeçalho do site (mesma identidade: azul-marinho `#071a2d`, amarelo
+  `#ffb800`, título branco em caixa alta e NX amarelo).
 - `dados.json` — **todos os dados**: mercados, ofertas, comparações e ranking.
   Atualizar preço = trocar só este arquivo.
 - `README.md` — este guia.

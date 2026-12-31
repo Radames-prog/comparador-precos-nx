@@ -1,7 +1,7 @@
 // Comparador de Preços NX — service worker
 // Estratégia: network-first para página e dados (preço nunca fica velho
 // se houver internet); o cache é só reserva para abrir sem conexão.
-const CACHE = "comparador-nx-v1";
+const CACHE = "comparador-nx-v2";
 const ARQUIVOS = [
   "./",
   "index.html",
@@ -10,7 +10,8 @@ const ARQUIVOS = [
   "icon-192.png",
   "icon-512.png",
   "icon-maskable-512.png",
-  "apple-touch-icon.png"
+  "apple-touch-icon.png",
+  "logo.png"
 ];
 
 self.addEventListener("install", (event) => {
