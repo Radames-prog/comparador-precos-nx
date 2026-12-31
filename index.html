@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparador de Preços NX — onde está mais barato em Nova Xavantina</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comparador NX">
 <meta name="description" content="Comparo os encartes dos mercados de Nova Xavantina e mostro onde cada produto está mais barato, com a validade de cada oferta.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -88,6 +94,11 @@ footer a{color:#14532d;font-weight:700}
 .barra-inferior a{flex:1;text-align:center;padding:10px 4px;min-height:56px;color:#14532d;text-decoration:none;font-weight:700;font-size:15px}
 .vazio{text-align:center;font-size:17px;padding:24px 10px;color:#4b5563}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;display:none;z-index:20;max-width:92vw;text-align:center}
+.instalar{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 2px;min-height:52px;padding:12px 20px;border:2px solid #14532d;border-radius:999px;background:#facc15;color:#14532d;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}
+.instalar:active{background:#eab308}
+.instalar-ajuda{max-width:520px;margin:10px auto 0;background:#fff;border:2px solid #14532d;border-radius:14px;padding:14px 16px;font-size:16px;text-align:left;color:#1f2937}
+.instalar-ajuda ol{margin:8px 0 0 20px}
+.instalar-ajuda li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -97,6 +108,15 @@ footer a{color:#14532d;font-weight:700}
 <h1>Onde está mais barato hoje?</h1>
 <p class="sub">Comparador de Preços NX — os encartes dos mercados de Nova Xavantina, lado a lado.</p>
 <p class="atualizado" id="atualizado"></p>
+<button type="button" class="instalar" id="btn-instalar" hidden>📱 Salvar no celular</button>
+<div class="instalar-ajuda" id="ajuda-instalar" hidden>
+<strong>Para salvar como aplicativo:</strong>
+<ol>
+<li>Toque no botão <strong>Compartilhar</strong> do navegador (o quadradinho com a seta para cima).</li>
+<li>Toque em <strong>Adicionar à Tela de Início</strong>.</li>
+<li>Toque em <strong>Adicionar</strong>. Pronto: o ícone do Comparador NX fica na tela do seu celular.</li>
+</ol>
+</div>
 </header>
 
 <a class="grupo" id="btn-grupo" href="#" target="_blank" rel="noopener"><span>Entrar no grupo do WhatsApp<small>Resumo novo toda terça e sexta</small></span></a>
@@ -391,5 +411,41 @@ fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.statu
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+// Salvar no celular (instalar como aplicativo) + service worker
+(function(){
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+  var btn=document.getElementById("btn-instalar");
+  var ajuda=document.getElementById("ajuda-instalar");
+  if(!btn)return;
+  var jaInstalado=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  if(jaInstalado)return; // já é aplicativo: botão continua escondido
+  var convite=null;
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();convite=e;btn.hidden=false;
+  });
+  window.addEventListener("appinstalled",function(){btn.hidden=true;ajuda.hidden=true;});
+  var ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(ehIOS)btn.hidden=false;
+  // Android/desktop sem convite ainda: mostra o botão e orienta pelo menu
+  setTimeout(function(){if(!convite&&!jaInstalado)btn.hidden=false;},2500);
+  btn.addEventListener("click",function(){
+    if(convite){
+      convite.prompt();
+      convite.userChoice.then(function(escolha){
+        if(escolha&&escolha.outcome==="accepted")btn.hidden=true;
+        convite=null;
+      });
+    }else{
+      ajuda.hidden=!ajuda.hidden;
+      if(!ajuda.hidden)ajuda.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }
+  });
+})();
+</script>
 </body>
 </html>

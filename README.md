@@ -141,3 +141,7 @@ python3 -m http.server 8000
 Abra `http://localhost:8000` no navegador. Para ver como fica no celular,
 aperte F12 e ative a visualização de aparelho móvel, ou abra o link da
 Vercel direto no celular depois do deploy.
+
+## Aplicativo no celular (PWA)
+
+O site é instalável: botão "📱 Salvar no celular" no topo. No Android/Chrome ele abre o convite de instalação; no iPhone mostra o passo a passo (Compartilhar → Adicionar à Tela de Início). Arquivos: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` — publicar todos junto com `index.html` e `dados.json`. O service worker usa network-first: com internet, página e preços vêm sempre frescos; o cache é só reserva offline.
