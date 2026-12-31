@@ -61,8 +61,10 @@ ele aprova, e só então o arquivo sobe.
       "validade": "Vale de 31/12/2026 a 01/01/2027, enquanto durar o estoque",
       "fonte": "Encarte publicado pelo mercado",
       "ofertas": [
-        { "produto": "Repolho", "preco": 6.99, "unidade": "kg",
-          "categoria": "Frutas e verduras" }
+        { "produto": "Repolho", "marca": "", "preco": 6.99, "unidade": "kg",
+          "categoria": "Frutas e verduras" },
+        { "produto": "Azeite Gallo", "marca": "Gallo", "preco": 21.99,
+          "unidade": "un", "categoria": "Comida" }
       ]
     },
     {
@@ -75,8 +77,8 @@ ele aprova, e só então o arquivo sobe.
   "comparacoes": [
     { "produto": "Repolho", "unidade": "kg",
       "precos": [
-        { "mercado": "Super A Vistão", "preco": 3.90 },
-        { "mercado": "Super Chaves", "preco": 6.99 }
+        { "mercado": "Super A Vistão", "preco": 3.90, "marca": "" },
+        { "mercado": "Super Chaves", "preco": 6.99, "marca": "" }
       ] }
   ],
   "parecidos": [
@@ -102,8 +104,15 @@ Regras dos dados:
 - `categoria` vira o botão de filtro na página. Use nomes simples:
   `Comida`, `Carnes e frios`, `Frutas e verduras`, `Bebidas`, `Doces`,
   `Limpeza`, `Higiene`.
+- `marca`: marca do produto **só quando o encarte especifica** (ex.: Gallo,
+  Perdigão, Skol). Hortifruti/açougue a granel sem marca no encarte fica `""`
+  — nunca inventar marca. A marca aparece em destaque no cartão, entra na
+  busca e na mensagem de compartilhamento.
 - Comparação só entra em `comparacoes` quando é o mesmo produto, com a mesma
-  unidade, em encartes valendo no mesmo dia. Parecido sem unidade equivalente
+  unidade, em encartes valendo no mesmo dia. Preencha `marca` em cada preço
+  quando o encarte especificar; se os dois lados tiverem marcas diferentes,
+  a página sinaliza "Marcas diferentes — compare com ressalva" e o selo vira
+  "Menor preço (marcas diferentes)". Parecido sem unidade equivalente
   vai para `parecidos`, sem declarar vencedor.
 - Mercado sem encarte vigente fica com `ofertas: []` e o `aviso` honesto.
 
