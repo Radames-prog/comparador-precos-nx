@@ -230,5 +230,9 @@ render();
 fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(d=>{DADOS=d;render();}).catch(()=>{/* usa a reserva embutida */});
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
