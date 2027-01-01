@@ -68,6 +68,7 @@ ele aprova, e só então o arquivo sobe.
       "id": "super-chaves",
       "nome": "Super Chaves",
       "validade": "Vale de 31/12/2026 a 01/01/2027, enquanto durar o estoque",
+      "valido_ate": "2027-01-01",
       "fonte": "Encarte publicado pelo mercado",
       "fonte_url": "https://www.instagram.com/superchavesnx",
       "ofertas": [
@@ -80,7 +81,7 @@ ele aprova, e só então o arquivo sobe.
     {
       "id": "mix-araguaia",
       "nome": "Mix Araguaia",
-      "validade": "", "fonte": "", "ofertas": [],
+      "validade": "", "valido_ate": null, "fonte": "", "ofertas": [],
       "aviso": "Este mercado não divulgou ofertas valendo hoje."
     }
   ],
@@ -128,6 +129,16 @@ Regras dos dados:
   "Menor preço (marcas diferentes)". Parecido sem unidade equivalente
   vai para `parecidos`, sem declarar vencedor.
 - Mercado sem encarte vigente fica com `ofertas: []` e o `aviso` honesto.
+- `valido_ate`: **obrigatório em toda edição**, em todo mercado. Último dia
+  de validade do encarte no formato `AAAA-MM-DD` (ex.: `"2027-01-01"`);
+  mercado sem ofertas fica `null`. É a trava de validade do site: no dia
+  seguinte ao `valido_ate`, as ofertas daquele mercado somem sozinhas da
+  página (com aviso "venceram em DD/MM/AAAA — aguardando encarte novo") e
+  comparações, parecidos e ranking que envolvam o mercado vencido também
+  saem. Assim o site nunca mostra preço vencido como se valesse hoje, mesmo
+  no fim de semana entre edições. Validade impressa confusa no encarte:
+  usar a data final mais provável, manter a ressalva no texto `validade`
+  e confirmar com o mercado.
 - `fonte_url`: link para a fonte do encarte (Instagram/Facebook do mercado),
   exibido como "ver encarte ↗" discreto ao lado do nome do mercado.
   **Só preencher com URL verificada**; sem perfil confirmado, deixe `""`
