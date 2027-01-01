@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "31/12/2026",
+  "atualizado_em": "01/01/2027",
   "cidade": "Nova Xavantina - MT",
   "grupo_whatsapp": "https://chat.whatsapp.com/FTEfXNrEnInHZhZdEMBgHQ",
   "instagram": "@comparadorpreconx",
@@ -549,7 +549,7 @@
       "id": "nilo",
       "nome": "Supermercado Nilo",
       "validade": "Vale de 30/12/2026 a 03/01/2027",
-      "fonte": "Encarte publicado pelo mercado · ofertas para clientes do clube do mercado",
+      "fonte": "Encartes publicados pelo mercado (30/12 e 31/12/2026) · ofertas para clientes do Clube do Nilo com CPF cadastrado",
       "fonte_url": "https://www.instagram.com/supermercadonilo",
       "ofertas": [
         {
@@ -622,6 +622,76 @@
           "preco": 34.99,
           "unidade": "un",
           "categoria": "Comida"
+        },
+        {
+          "produto": "Cupim",
+          "marca": "",
+          "preco": 41.99,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Alcatra",
+          "marca": "",
+          "preco": 47.99,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Costela Larga",
+          "marca": "",
+          "preco": 22.99,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Frango à Passarinho Friato 1kg",
+          "marca": "Friato",
+          "preco": 9.99,
+          "unidade": "un",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Linguiça Calabresa Perdigão 2,5kg",
+          "marca": "Perdigão",
+          "preco": 49.99,
+          "unidade": "un",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Pulsi Tortinha Morango 90g",
+          "marca": "Pulsi",
+          "preco": 0.99,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Açaí Polpa Norte 3,6kg",
+          "marca": "Polpa Norte",
+          "preco": 89.99,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Cerveja Michelob Ultra 330ml",
+          "marca": "Michelob Ultra",
+          "preco": 5.79,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Cerveja Antarctica Pilsen 269ml",
+          "marca": "Antarctica",
+          "preco": 2.79,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Cerveja Brahma Chopp 269ml",
+          "marca": "Brahma",
+          "preco": 2.79,
+          "unidade": "un",
+          "categoria": "Bebidas"
         }
       ]
     },
@@ -867,6 +937,38 @@
           "marca": ""
         }
       ]
+    },
+    {
+      "produto": "Alcatra",
+      "unidade": "kg",
+      "precos": [
+        {
+          "mercado": "Super Chaves",
+          "preco": 47.9,
+          "marca": ""
+        },
+        {
+          "mercado": "Supermercado Nilo",
+          "preco": 47.99,
+          "marca": ""
+        }
+      ]
+    },
+    {
+      "produto": "Cupim",
+      "unidade": "kg",
+      "precos": [
+        {
+          "mercado": "Supermercado Nilo",
+          "preco": 41.99,
+          "marca": ""
+        },
+        {
+          "mercado": "Super A Vistão",
+          "preco": 49.9,
+          "marca": ""
+        }
+      ]
     }
   ],
   "parecidos": [
@@ -874,15 +976,18 @@
       "texto": "Tomate: Super A Vistão tem tomate 2ª a R$ 4,90/kg; Super Chaves tem longa vida e saladete a R$ 9,90/kg. Tipos diferentes, sem comparação justa."
     },
     {
-      "texto": "Linguiça: Super Chaves tem linguiça mista a R$ 19,90/kg; Nilo tem linguiça toscana Perdigão a R$ 17,99 sem peso confirmado. Sem comparação justa."
+      "texto": "Costela: Nilo tem costela larga a R$ 22,99/kg; Super A Vistão e Super Chaves têm costela de primeira a R$ 22,00/kg e R$ 22,90/kg. Cortes com nomes diferentes, sem comparação justa."
     },
     {
-      "texto": "As ofertas do Nilo são de mercearia e frios e não se cruzam com o hortifruti e o açougue dos outros dois mercados nesta edição."
+      "texto": "Cerveja 269ml: Nilo vende a lata avulsa (Antarctica Pilsen e Brahma Chopp a R$ 2,79); Super Chaves vende pack (Skol R$ 39,90 e Antárctica R$ 41,99) sem informar quantas latas. Sem comparação justa."
+    },
+    {
+      "texto": "Linguiça: Super Chaves tem linguiça mista a R$ 19,90/kg; Nilo tem linguiça toscana Perdigão a R$ 17,99 sem peso confirmado e calabresa Perdigão 2,5kg a R$ 49,99. Sem comparação justa."
     }
   ],
   "ranking": {
     "titulo": "Mercado mais barato desta edição",
-    "base": "10 produtos iguais, com a mesma unidade, nos encartes vigentes do Super A Vistão e do Super Chaves.",
+    "base": "12 produtos iguais, com a mesma unidade, nos encartes vigentes do Super A Vistão, do Super Chaves e do Nilo (clube).",
     "resultado": [
       {
         "mercado": "Super A Vistão",
@@ -890,7 +995,11 @@
       },
       {
         "mercado": "Super Chaves",
-        "venceu": 4
+        "venceu": 5
+      },
+      {
+        "mercado": "Supermercado Nilo",
+        "venceu": 1
       }
     ],
     "empates": 1
