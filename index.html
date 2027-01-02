@@ -51,6 +51,12 @@ h2{font-size:23px;color:#14532d;margin:26px 0 4px}
 .validade{font-size:14px;font-weight:600;color:#92400e;margin-top:2px}
 .acao-mercado{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 14px;border:none;border-radius:999px;background:#14532d;color:#fff;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
 .mercado.aberto .acao-mercado{background:#facc15;color:#14532d}
+/* Mercados sem ofertas hoje: agrupados atrás de um comando único, sem poluir a tela */
+.sem-ofertas{margin:12px 0}
+.sem-ofertas-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:14px;border:2px dashed #9ca3af;border-radius:16px;background:#fff;color:#4b5563;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+.sem-ofertas-btn:active{background:#f3f4f6}
+.sem-ofertas-lista .mercado{opacity:.85}
+.sem-ofertas-lista .mercado h3{color:#4b5563;font-size:19px}
 .mercado-corpo{padding:0 14px 8px;border-top:1px solid #f3f4f6}
 .fonte{font-size:13px;color:#6b7280;margin:10px 0 2px}
 .aviso{font-size:16px;color:#4b5563;padding:12px 0}
@@ -226,6 +232,7 @@ let DADOS = DADOS_RESERVA;
 let categoriaAtiva = "Tudo";
 function abrirTermos(){const d=document.getElementById("termos-detalhes");if(d){d.open=true;}}
 let mercadoAberto = null; // id do mercado expandido no acordeão (um por vez)
+let semOfertasAberto = false; // lista de mercados sem ofertas hoje expandida?
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const semAcento = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 // Marca já está no nome do produto? (sem acento/caixa/pontuação: "Jack Daniels" = "Jack Daniel's")
@@ -362,8 +369,10 @@ function renderOfertas(){
     return;
   }
 
-  // Sem filtro: acordeão — mercados fechados, toca para expandir um por vez
-  mercados.forEach(m=>{
+  // Sem filtro: acordeão — mercados fechados, toca para expandir um por vez.
+  // Mercados COM ofertas em destaque; os SEM ofertas hoje (incl. vencidos da
+  // trava) ficam agrupados atrás de um comando único, para não poluir a tela.
+  function cartaoMercado(m){
     const aberto=mercadoAberto===m.id;
     const div=document.createElement("div");div.className="mercado"+(aberto?" aberto":"");
     const cabeca=document.createElement("div");cabeca.className="mercado-cabeca";
@@ -395,8 +404,28 @@ function renderOfertas(){
       m.ofertas.forEach(o=>corpo.appendChild(linhaOferta(m,o,false)));
       div.appendChild(corpo);
     }
-    lista.appendChild(div);
-  });
+    return div;
+  }
+  const comOfertas=mercados.filter(m=>m.ofertas.length);
+  const semOfertas=mercados.filter(m=>!m.ofertas.length);
+  comOfertas.forEach(m=>lista.appendChild(cartaoMercado(m)));
+  if(semOfertas.length){
+    const grupo=document.createElement("div");grupo.className="sem-ofertas";
+    const btn=document.createElement("button");btn.className="sem-ofertas-btn";
+    btn.setAttribute("aria-expanded",semOfertasAberto?"true":"false");
+    btn.setAttribute("aria-controls","lista-sem-ofertas");
+    btn.textContent=semOfertasAberto
+      ? "Ocultar mercados sem ofertas hoje ▴"
+      : "Ver mercados sem ofertas hoje ("+semOfertas.length+") ▾";
+    btn.onclick=()=>{semOfertasAberto=!semOfertasAberto;renderOfertas();};
+    grupo.appendChild(btn);
+    if(semOfertasAberto){
+      const sub=document.createElement("div");sub.className="sem-ofertas-lista";sub.id="lista-sem-ofertas";
+      semOfertas.forEach(m=>sub.appendChild(cartaoMercado(m)));
+      grupo.appendChild(sub);
+    }
+    lista.appendChild(grupo);
+  }
   document.getElementById("vazio").hidden=true;
 }
 function renderComparacoes(){
