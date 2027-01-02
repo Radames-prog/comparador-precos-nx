@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "01/01/2027",
+  "atualizado_em": "02/01/2027",
   "cidade": "Nova Xavantina - MT",
   "grupo_whatsapp": "https://chat.whatsapp.com/FTEfXNrEnInHZhZdEMBgHQ",
   "instagram": "@comparadorpreconx",
@@ -709,14 +709,501 @@
       "aviso": "Este mercado não divulgou ofertas valendo hoje."
     },
     {
+      "id": "super-mineirao-acougue",
+      "nome": "Super Mineirão — Açougue",
+      "validade": "Vale de 01/01/2027 a 03/01/2027 (carnes do encarte de Ano Novo)",
+      "valido_ate": "2027-01-03",
+      "fonte": "Encarte publicado pelo mercado",
+      "fonte_url": "https://www.instagram.com/super.mineirao",
+      "ofertas": [
+        {
+          "produto": "Carne Bovina Costela",
+          "marca": "",
+          "preco": 22.49,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Carne Bovina Coxão Duro",
+          "marca": "",
+          "preco": 41.58,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Carne Bovina Ponta de Peito",
+          "marca": "",
+          "preco": 36.2,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Corte Frango Coxa e Sobrecoxa",
+          "marca": "",
+          "preco": 9.95,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Linguiça Toscana Qualisui",
+          "marca": "Qualisui",
+          "preco": 18.15,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Carne Bovina Dobradinha",
+          "marca": "",
+          "preco": 13.5,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Carne Bovina Fígado",
+          "marca": "",
+          "preco": 13.5,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        },
+        {
+          "produto": "Carne Bovina Mocotó",
+          "marca": "",
+          "preco": 10.5,
+          "unidade": "kg",
+          "categoria": "Carnes e frios"
+        }
+      ]
+    },
+    {
       "id": "super-mineirao",
       "nome": "Super Mineirão",
-      "validade": "",
-      "valido_ate": null,
-      "fonte": "",
+      "validade": "Vale de 01/01/2027 a 06/01/2027 (encarte de Ano Novo)",
+      "valido_ate": "2027-01-06",
+      "fonte": "Encarte publicado pelo mercado",
       "fonte_url": "https://www.instagram.com/super.mineirao",
-      "ofertas": [],
-      "aviso": "Último encarte publicado em 18/12/2026 (ofertas de Natal), já vencido. Sem ofertas divulgadas valendo hoje — acompanhamos e atualizamos quando sair encarte novo."
+      "ofertas": [
+        {
+          "produto": "Cerveja Corona Extra Long Neck 330ml",
+          "marca": "Corona",
+          "preco": 7.6,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Cerveja Heineken Long Neck 330ml",
+          "marca": "Heineken",
+          "preco": 7.2,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Refrigerante Marajá Kitubaína 2L",
+          "marca": "Marajá",
+          "preco": 8.1,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Cerveja Corona Extra Zero Lata 350ml",
+          "marca": "Corona",
+          "preco": 6.35,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Cerveja Brahma Lata 269ml",
+          "marca": "Brahma",
+          "preco": 3.26,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Água Mineral Nova Plus s/ gás 510ml",
+          "marca": "Nova Plus",
+          "preco": 1.35,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Água Mineral Roncador c/ gás 500ml",
+          "marca": "Roncador",
+          "preco": 1.85,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Refresco BrasSuk 250g (todos)",
+          "marca": "BrasSuk",
+          "preco": 7.45,
+          "unidade": "un",
+          "categoria": "Bebidas"
+        },
+        {
+          "produto": "Leite Piracanjuba Desnatado 1L",
+          "marca": "Piracanjuba",
+          "preco": 5.35,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Leite Piracanjuba Zero Lactose 1L",
+          "marca": "Piracanjuba",
+          "preco": 6.3,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Leite em Pó Ninho Integral 380g",
+          "marca": "Ninho",
+          "preco": 21.25,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Leite Condensado Piracanjuba 395g",
+          "marca": "Piracanjuba",
+          "preco": 5.76,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Iogurte Goianinho 850g (todos)",
+          "marca": "Goianinho",
+          "preco": 11.47,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Requeijão Carolina 180g",
+          "marca": "Carolina",
+          "preco": 5.75,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Achocolatado Nescau Lata 350g",
+          "marca": "Nescau",
+          "preco": 13.25,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Biscoito Rosquinha Belma Coco 500g",
+          "marca": "Belma",
+          "preco": 4.99,
+          "unidade": "un",
+          "categoria": "Comida",
+          "nota": "Anunciado 500g, foto do encarte mostra pacote de 600g — confira na loja"
+        },
+        {
+          "produto": "Torrada Bauducco Multigrãos 142g",
+          "marca": "Bauducco",
+          "preco": 6.99,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Mistura para Bolo Lunar 400g (todos)",
+          "marca": "Lunar",
+          "preco": 3.79,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Canjica Amarela Mika 400g",
+          "marca": "Mika",
+          "preco": 3.19,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Pipoca Doce Bebela 90g",
+          "marca": "Bebela",
+          "preco": 2.5,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Milho de Pipoca Mika 400g",
+          "marca": "Mika",
+          "preco": 3.35,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Polvilho Doce Caipira 1kg",
+          "marca": "Caipira",
+          "preco": 6.55,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Flocão de Milho Dona Clara 500g",
+          "marca": "Dona Clara",
+          "preco": 2.9,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Creme de Leite Mococa 200ml",
+          "marca": "Mococa",
+          "preco": 2.49,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Massa de Pastel Goianinho Grande 400g",
+          "marca": "Goianinho",
+          "preco": 10.25,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Milho Verde Predilecta 170g",
+          "marca": "Predilecta",
+          "preco": 2.99,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Cogumelo Olé Inteiro 100g",
+          "marca": "Olé",
+          "preco": 7.55,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Pepino em Conserva Ecobisa 300g",
+          "marca": "Ecobisa",
+          "preco": 14.75,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Erva Tererê Uhde 500g (todos)",
+          "marca": "Uhde",
+          "preco": 11.32,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Extrato de Tomate Quero 320g",
+          "marca": "Quero",
+          "preco": 4.39,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Arroz Caibi Tipo 1 5kg",
+          "marca": "Caibi",
+          "preco": 22.55,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Feijão Carioca União 1kg",
+          "marca": "União",
+          "preco": 7.85,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Feijão Preto União 1kg",
+          "marca": "União",
+          "preco": 7.95,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Arroz Tio Urbano Tipo 1 1kg",
+          "marca": "Tio Urbano",
+          "preco": 5.95,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Macarrão Galo Espaguete nº 8 500g",
+          "marca": "Galo",
+          "preco": 3.85,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Macarrão Paulista Parafuso 500g",
+          "marca": "Paulista",
+          "preco": 3.79,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Macarrão Yakisoba Nissin 500g",
+          "marca": "Nissin",
+          "preco": 9.32,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Macarrão Nissin 85g (todos)",
+          "marca": "Nissin",
+          "preco": 2.69,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Catchup Val Tradicional 400g",
+          "marca": "Val",
+          "preco": 6.3,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Maionese Quero 200g",
+          "marca": "Quero",
+          "preco": 3.26,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Azeite Composto Faisão 500ml",
+          "marca": "Faisão",
+          "preco": 14.2,
+          "unidade": "un",
+          "categoria": "Comida"
+        },
+        {
+          "produto": "Condicionador Monange 325ml (todos)",
+          "marca": "Monange",
+          "preco": 14.1,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Esponja Multiuso Assolan",
+          "marca": "Assolan",
+          "preco": 1.39,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Sabonete Nivea 85g (todos)",
+          "marca": "Nivea",
+          "preco": 2.49,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Creme Dental Close Up 100g",
+          "marca": "Close Up",
+          "preco": 7.38,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Guardanapo Santepel 24x22cm",
+          "marca": "Santepel",
+          "preco": 2.45,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Sabão em Pó Tixan Ypê Sensitive 4kg",
+          "marca": "Tixan Ypê",
+          "preco": 44.9,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Ração Farejador Adulto 7kg",
+          "marca": "Farejador",
+          "preco": 32.95,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Papel Higiênico Duetto Folha Dupla 12x30m",
+          "marca": "Duetto",
+          "preco": 20.52,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Tira-Manchas Tixan Ypê 380g",
+          "marca": "Tixan Ypê",
+          "preco": 16.5,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Amaciante Ypê Concentrado 500ml (todos)",
+          "marca": "Ypê",
+          "preco": 11.37,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Amaciante Tuff 2L (todos)",
+          "marca": "Tuff",
+          "preco": 5.98,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Detergente Ypê 500ml (todos)",
+          "marca": "Ypê",
+          "preco": 2.99,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Desinfetante Zupp 2L (todos)",
+          "marca": "Zupp",
+          "preco": 5.3,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Limpador Azulim 500ml (todos)",
+          "marca": "Azulim",
+          "preco": 2.95,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Limpador Casa & Perfume 500ml (todos)",
+          "marca": "Casa & Perfume",
+          "preco": 4.87,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Esponja de Aço Assolan",
+          "marca": "Assolan",
+          "preco": 1.6,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Sabão em Barra Ypê Neutro 5x160g",
+          "marca": "Ypê",
+          "preco": 12.65,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Água Sanitária Q-Boa 5L",
+          "marca": "Q-Boa",
+          "preco": 25.38,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        },
+        {
+          "produto": "Ração Pedigree Sachê 100g (todos)",
+          "marca": "Pedigree",
+          "preco": 2.75,
+          "unidade": "un",
+          "categoria": "Higiene, limpeza e pet"
+        }
+      ]
     },
     {
       "id": "super-center",
@@ -791,229 +1278,34 @@
   ],
   "comparacoes": [
     {
-      "produto": "Ovos 30 unidades",
+      "produto": "Cerveja Brahma 269ml",
       "unidade": "un",
       "precos": [
         {
-          "mercado": "Super A Vistão",
-          "preco": 10.9,
-          "marca": ""
-        },
-        {
-          "mercado": "Super Chaves",
-          "preco": 11.9,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Repolho",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super A Vistão",
-          "preco": 3.9,
-          "marca": ""
-        },
-        {
-          "mercado": "Super Chaves",
-          "preco": 6.99,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Melão",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super A Vistão",
-          "preco": 4.5,
-          "marca": ""
-        },
-        {
-          "mercado": "Super Chaves",
-          "preco": 5.99,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Banana Nanica",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super A Vistão",
-          "preco": 3.9,
-          "marca": ""
-        },
-        {
-          "mercado": "Super Chaves",
-          "preco": 3.99,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Costela de Primeira",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super A Vistão",
-          "preco": 22.0,
-          "marca": ""
-        },
-        {
-          "mercado": "Super Chaves",
-          "preco": 22.9,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Batata",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super Chaves",
-          "preco": 5.99,
-          "marca": ""
-        },
-        {
-          "mercado": "Super A Vistão",
-          "preco": 6.2,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Cebola",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super Chaves",
-          "preco": 5.99,
-          "marca": ""
-        },
-        {
-          "mercado": "Super A Vistão",
-          "preco": 6.9,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Laranja",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super Chaves",
-          "preco": 1.79,
-          "marca": ""
-        },
-        {
-          "mercado": "Super A Vistão",
-          "preco": 1.99,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Contra Filé",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super Chaves",
-          "preco": 47.9,
-          "marca": ""
-        },
-        {
-          "mercado": "Super A Vistão",
-          "preco": 48.9,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Coxa e Sobrecoxa",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super A Vistão",
-          "preco": 11.9,
-          "marca": ""
-        },
-        {
-          "mercado": "Super Chaves",
-          "preco": 11.9,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Alcatra",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Super Chaves",
-          "preco": 47.9,
-          "marca": ""
-        },
-        {
           "mercado": "Supermercado Nilo",
-          "preco": 47.99,
-          "marca": ""
-        }
-      ]
-    },
-    {
-      "produto": "Cupim",
-      "unidade": "kg",
-      "precos": [
-        {
-          "mercado": "Supermercado Nilo",
-          "preco": 41.99,
-          "marca": ""
+          "preco": 2.79,
+          "marca": "Brahma"
         },
         {
-          "mercado": "Super A Vistão",
-          "preco": 49.9,
-          "marca": ""
+          "mercado": "Super Mineirão",
+          "preco": 3.26,
+          "marca": "Brahma"
         }
       ]
     }
   ],
   "parecidos": [
     {
-      "texto": "Tomate: Super A Vistão tem tomate 2ª a R$ 4,90/kg; Super Chaves tem longa vida e saladete a R$ 9,90/kg. Tipos diferentes, sem comparação justa."
+      "texto": "Costela: Super Mineirão — Açougue tem carne bovina costela a R$ 22,49/kg; Supermercado Nilo tem costela larga a R$ 22,99/kg. Cortes com nomes diferentes, sem comparação justa."
     },
     {
-      "texto": "Costela: Nilo tem costela larga a R$ 22,99/kg; Super A Vistão e Super Chaves têm costela de primeira a R$ 22,00/kg e R$ 22,90/kg. Cortes com nomes diferentes, sem comparação justa."
-    },
-    {
-      "texto": "Cerveja 269ml: Nilo vende a lata avulsa (Antarctica Pilsen e Brahma Chopp a R$ 2,79); Super Chaves vende pack (Skol R$ 39,90 e Antárctica R$ 41,99) sem informar quantas latas. Sem comparação justa."
-    },
-    {
-      "texto": "Linguiça: Super Chaves tem linguiça mista a R$ 19,90/kg; Nilo tem linguiça toscana Perdigão a R$ 17,99 sem peso confirmado e calabresa Perdigão 2,5kg a R$ 49,99. Sem comparação justa."
+      "texto": "Linguiça toscana: Super Mineirão — Açougue tem Qualisui a R$ 18,15/kg; Supermercado Nilo tem toscana apimentada Perdigão a R$ 17,99 sem peso confirmado no encarte. Sem comparação justa."
     }
   ],
   "ranking": {
-    "titulo": "Mercado mais barato desta edição",
-    "base": "12 produtos iguais, com a mesma unidade, nos encartes vigentes do Super A Vistão, do Super Chaves e do Nilo (clube).",
-    "resultado": [
-      {
-        "mercado": "Super A Vistão",
-        "venceu": 5
-      },
-      {
-        "mercado": "Super Chaves",
-        "venceu": 5
-      },
-      {
-        "mercado": "Supermercado Nilo",
-        "venceu": 1
-      }
-    ],
-    "empates": 1
+    "titulo": "Sem ranking nesta edição",
+    "base": "Hoje só 1 produto igual é comparável entre os encartes vigentes (Supermercado Nilo, clube, e Super Mineirão) — base insuficiente para dizer qual mercado está mais barato. As ofertas de cada mercado estão abaixo, com a validade de cada encarte.",
+    "resultado": [],
+    "empates": 0
   }
 }
